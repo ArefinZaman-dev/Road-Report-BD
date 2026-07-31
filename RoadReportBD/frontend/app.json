@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "RoadReport BD",
+    "slug": "roadreport-bd",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A6B3C"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bubt.roadreportbd"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A6B3C"
+      },
+      "package": "com.bubt.roadreportbd",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-image-picker",
+      "expo-camera",
+      [
+        "expo-notifications",
+        {
+          "color": "#1A6B3C"
+        }
+      ]
+    ]
+  }
+}

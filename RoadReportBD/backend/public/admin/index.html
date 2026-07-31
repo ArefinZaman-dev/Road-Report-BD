@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadReport BD Admin</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loginView" class="login-card">
+      <div class="brand-mark">🛣️</div>
+      <h1>RoadReport BD Admin</h1>
+      <p>Secure report approval and monitoring dashboard.</p>
+      <form id="loginForm" class="form">
+        <label>Email or phone</label>
+        <input id="loginEmail" type="text" autocomplete="username" required placeholder="admin@example.com">
+        <label>Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+        <button class="primary-btn" type="submit">Sign in</button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span>🛣️</span>
+          <div>
+            <strong>RoadReport BD</strong>
+            <small>Admin Console</small>
+          </div>
+        </div>
+        <button class="nav-btn active" data-tab="reports">Reports</button>
+        <button class="nav-btn" data-tab="users">Users</button>
+        <button class="nav-btn" data-tab="audit">Audit Logs</button>
+        <button id="logoutBtn" class="logout-btn">Sign out</button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Reports</h2>
+            <p id="adminIdentity">Logged in</p>
+          </div>
+          <button id="refreshBtn" class="secondary-btn">Refresh</button>
+        </header>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section id="reportsTab" class="tab-panel">
+          <div class="filters">
+            <select id="statusFilter">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+              <option value="pothole">Pothole</option>
+              <option value="waterlogging">Waterlogging</option>
+              <option value="broken_pavement">Broken Pavement</option>
+              <option value="road_divider">Road Divider</option>
+              <option value="other">Other</option>
+            </select>
+            <input id="reportSearch" type="search" placeholder="Search location, title, description">
+          </div>
+          <div id="reportsList" class="cards-list"></div>
+        </section>
+
+        <section id="usersTab" class="tab-panel hidden">
+          <div class="filters">
+            <select id="roleFilter">
+              <option value="all">All roles</option>
+              <option value="citizen">Citizen</option>
+              <option value="moderator">Moderator</option>
+              <option value="admin">Admin</option>
+            </select>
+            <input id="userSearch" type="search" placeholder="Search name, email, phone">
+          </div>
+          <div id="usersList" class="cards-list"></div>
+        </section>
+
+        <section id="auditTab" class="tab-panel hidden">
+          <div id="auditList" class="cards-list"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="statusDialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <h3 id="modalTitle">Update Report Status</h3>
+      <p id="modalReportInfo"></p>
+      <label>Status</label>
+      <select id="modalStatus">
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <label>Admin note</label>
+      <textarea id="modalNote" rows="4" placeholder="Write verification note, rejection reason, or action update"></textarea>
+      <div class="modal-actions">
+        <button id="cancelStatusBtn" class="secondary-btn" type="button">Cancel</button>
+        <button id="saveStatusBtn" class="primary-btn" type="button">Save status</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>
